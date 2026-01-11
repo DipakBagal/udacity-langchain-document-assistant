@@ -6,6 +6,7 @@ from typing import Annotated, TypedDict, List, Optional
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import MemorySaver
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
+from langchain_core.runnables import RunnableConfig
 
 from .schemas import (
     UserIntent, 
@@ -41,7 +42,7 @@ class AgentState(TypedDict):
     actions_taken: Annotated[List[str], operator.add]  # Task 2.6: Add reducer to accumulate actions
 
 
-def classify_intent(state: AgentState, config: dict) -> AgentState:
+def classify_intent(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Classify user intent to route to appropriate agent.
     
@@ -98,7 +99,7 @@ def classify_intent(state: AgentState, config: dict) -> AgentState:
     }
 
 
-def qa_agent(state: AgentState, config: dict) -> AgentState:
+def qa_agent(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Question-answering agent that retrieves and answers questions.
     
@@ -144,7 +145,7 @@ def qa_agent(state: AgentState, config: dict) -> AgentState:
     }
 
 
-def summarization_agent(state: AgentState, config: dict) -> AgentState:
+def summarization_agent(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Summarization agent that creates document summaries.
     
@@ -190,7 +191,7 @@ def summarization_agent(state: AgentState, config: dict) -> AgentState:
     }
 
 
-def calculation_agent(state: AgentState, config: dict) -> AgentState:
+def calculation_agent(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Calculation agent that performs mathematical operations on document data.
     
@@ -236,7 +237,7 @@ def calculation_agent(state: AgentState, config: dict) -> AgentState:
     }
 
 
-def update_memory(state: AgentState, config: dict) -> AgentState:
+def update_memory(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Update conversation memory and context.
     

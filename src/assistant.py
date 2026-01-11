@@ -71,7 +71,7 @@ class DocumentAssistant:
     def __init__(
         self,
         api_key: Optional[str] = None,
-        model: str = "gpt-4",
+        model: str = "gpt-4.1-mini-2025-04-14",
         temperature: float = 0.7
     ):
         """
